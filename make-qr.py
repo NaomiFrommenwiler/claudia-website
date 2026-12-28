@@ -7,13 +7,15 @@ QR code for the business card, in the site's own colours.
 Writes two files into qr/:
   qr-<host>.png   for screen and for printing
   qr-<host>.svg   vector, for a print shop — scales to any size
-High error correction, so it still scans with the card's corner rounded,
-a logo placed over the middle, or a scuff across it.
+Error-correction level Q: 25% of the code can be damaged and it still
+reads. Level H survives more but needs 37 modules instead of 29 for this
+URL, which makes every square 23% smaller at the same printed size — and
+small squares are what actually stops a phone reading a card.
 """
 import pathlib, re, sys
 import qrcode
 from qrcode.image.svg import SvgPathImage
-from qrcode.constants import ERROR_CORRECT_H
+from qrcode.constants import ERROR_CORRECT_Q
 
 ESPRESSO = "#4A3E36"   # the site's darkest brown
 IVORY    = "#FCFAF6"   # the site's lightest ground
@@ -27,7 +29,7 @@ out.mkdir(exist_ok=True)
 stem = "qr-" + re.sub(r'[^a-z0-9]+', '-', url.split("//", 1)[1].lower()).strip('-')
 
 def build():
-    q = qrcode.QRCode(version=None, error_correction=ERROR_CORRECT_H, box_size=20, border=3)
+    q = qrcode.QRCode(version=None, error_correction=ERROR_CORRECT_Q, box_size=20, border=3)
     q.add_data(url)
     q.make(fit=True)
     return q

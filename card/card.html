@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="de-CH"><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts.css">
+<style>
+  /* 85 x 55 mm trim + 2 mm bleed on every edge = 89 x 59 mm.
+     The pale ring is the bleed: the guillotine cuts through it. */
+  @page { size: 89mm 59mm; margin: 0; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:89mm;height:59mm}
+  :root{
+    --ivory:#FCFAF6; --cream:#F6F1E9; --sand:#EDE4D7;
+    --clay:#8C7A6C; --umber:#6B5B50; --espresso:#4A3E36;
+    --bleed:2mm;
+  }
+  .card{
+    width:89mm;height:59mm;position:relative;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+    page-break-after:always;
+  }
+  /* everything that must survive the cut stays inside this box */
+  .safe{position:absolute;inset:6mm;display:flex}
+
+  /* ---------- FRONT ---------- */
+  .front{background:var(--cream)}
+  .front .safe{flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .name{font-family:'Beau Rivage',cursive;font-size:13.5mm;line-height:1;color:var(--espresso)}
+  .role{
+    margin-top:2.6mm;font-family:'Karla',sans-serif;font-size:2.5mm;
+    font-weight:600;letter-spacing:.42em;text-transform:uppercase;color:var(--umber);
+    text-indent:.42em;
+  }
+  .rule{width:14mm;height:.22mm;background:var(--clay);margin-top:3.4mm;opacity:.55}
+
+  /* ---------- BACK ---------- */
+  .back{background:var(--ivory)}
+  .back .safe{align-items:center;justify-content:space-between}
+  .words{font-family:'Cormorant',serif;font-weight:300;font-size:5.1mm;line-height:1.5;color:var(--espresso)}
+  .words span{display:block}
+  .words span:nth-child(2){padding-left:1.1em}
+  .words span:nth-child(3){padding-left:2.2em}
+  .details{
+    font-family:'Karla',sans-serif;font-size:2.45mm;line-height:1.95;
+    color:var(--umber);letter-spacing:.02em;margin-top:3.2mm;
+  }
+  .details b{font-weight:600;color:var(--espresso)}
+  .right{display:flex;flex-direction:column;align-items:center;gap:1.6mm}
+  .qr{width:21mm;height:21mm;display:block}        /* 19mm: tested to scan at 12mm */
+  .qrcap{
+    font-family:'Karla',sans-serif;font-size:1.85mm;font-weight:600;
+    letter-spacing:.17em;text-transform:uppercase;color:var(--clay);
+  }
+</style></head><body>
+
+<div class="card front">
+  <div class="safe">
+    <p class="name">Claudia Meier</p>
+    <p class="role">Lebensbegleiterin</p>
+    <div class="rule"></div>
+  </div>
+</div>
+
+<div class="card back">
+  <div class="safe">
+    <div>
+      <p class="words"><span>Zuhören.</span><span>Verstehen.</span><span>Begleiten.</span></p>
+      <p class="details">
+        <b>+41 79 378 26 10</b><br>
+        WhatsApp &amp; Telefon<br>
+        claudia-meier-lebensbegleitung.ch
+      </p>
+    </div>
+    <div class="right">
+      <img class="qr" src="qr.png" alt="">
+      <p class="qrcap">Website</p>
+    </div>
+  </div>
+</div>
+
+</body></html>
