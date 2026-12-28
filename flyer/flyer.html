@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="de-CH"><head><meta charset="utf-8">
+<link rel="stylesheet" href="fonts.css">
+<style>
+  /* A5 148 x 210 mm + 3 mm bleed = 154 x 216 mm */
+  @page { size: 154mm 216mm; margin: 0; }
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --cream:#F6F1E9; --sand:#EDE4D7; --almond:#DDD0BE;
+    --clay:#8C7A6C; --umber:#6B5B50; --espresso:#4A3E36;
+  }
+  html,body{width:154mm;height:216mm}
+  .sheet{width:154mm;height:216mm;background:var(--cream);position:relative;overflow:hidden;display:flex;flex-direction:column}
+
+  /* the photograph is the flyer; it takes more than half the sheet */
+  .photo{height:114mm;flex:0 0 auto;position:relative;overflow:hidden}
+  .photo img{width:100%;height:100%;object-fit:cover;object-position:57% 44%;display:block}
+  .photo::after{
+    content:'';position:absolute;inset:auto 0 0 0;height:30%;
+    background:linear-gradient(to top,var(--cream) 0%,rgba(246,241,233,.5) 52%,rgba(246,241,233,0) 100%);
+  }
+
+  .body{flex:1;padding:0 15mm 12mm;display:flex;flex-direction:column}
+
+  .words{
+    font-family:'Cormorant',serif;font-weight:300;font-size:7.4mm;line-height:1.1;
+    color:var(--espresso);margin-top:-4mm;position:relative;
+  }
+  .words span{display:block}
+  .words span:nth-child(2){padding-left:1.15em}
+  .words span:nth-child(3){padding-left:2.3em}
+
+  /* the one line meant to stop someone */
+  .hook{
+    margin-top:6mm;font-family:'Cormorant',serif;font-style:italic;font-weight:400;
+    font-size:5.2mm;line-height:1.4;color:var(--espresso);max-width:112mm;
+  }
+  .sub{
+    margin-top:3mm;font-family:'Karla',sans-serif;font-size:2.9mm;line-height:1.65;
+    color:var(--umber);max-width:104mm;
+  }
+
+  .foot{margin-top:auto;padding-top:7mm;display:flex;align-items:flex-end;justify-content:space-between;gap:6mm}
+  .who{display:flex;align-items:center;gap:4mm}
+  .mark{width:13mm;height:auto;display:block;flex:0 0 auto}
+  .name{font-family:'Beau Rivage',cursive;font-size:7.4mm;line-height:.95;color:var(--espresso)}
+  .role{font-family:'Karla',sans-serif;font-size:2.3mm;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:var(--clay);margin-top:1.1mm;text-indent:.26em}
+  .contact{font-family:'Karla',sans-serif;font-size:2.85mm;line-height:1.7;color:var(--umber);margin-top:3mm}
+  .contact b{font-weight:600;color:var(--espresso)}
+  .qrwrap{text-align:center;flex:0 0 auto}
+  .qr{width:23mm;height:23mm;display:block}
+  .qrcap{font-family:'Karla',sans-serif;font-size:2mm;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--clay);margin-top:1.3mm;text-indent:.2em}
+</style></head><body>
+
+<div class="sheet">
+  <div class="photo"><img src="foto.jpg" alt=""></div>
+
+  <div class="body">
+    <p class="words"><span>Zuhören.</span><span>Verstehen.</span><span>Begleiten.</span></p>
+
+    <p class="hook">Manchmal braucht es jemanden,<br>der einfach da ist – und zuhört.</p>
+
+    <p class="sub">Ängste, Blockaden, Unsicherheiten oder einfach das Gefühl, festzustecken.
+      Erstes Orientierungsgespräch CHF 50.– (max. 1 Stunde).</p>
+
+    <div class="foot">
+      <div>
+        <div class="who">
+          <img class="mark" src="logo.png" alt="">
+          <div>
+            <p class="name">Claudia Meier</p>
+            <p class="role">Lebensbegleiterin</p>
+          </div>
+        </div>
+        <p class="contact">
+          <b>+41 79 378 26 10</b> · WhatsApp &amp; Telefon<br>
+          claudia-meier-lebensbegleitung.ch
+        </p>
+      </div>
+      <div class="qrwrap">
+        <img class="qr" src="qr.png" alt="">
+        <p class="qrcap">Website</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body></html>
