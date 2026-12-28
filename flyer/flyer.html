@@ -28,10 +28,23 @@
     margin-top:7mm;font-family:'Cormorant',serif;font-style:italic;font-weight:400;
     font-size:4.6mm;line-height:1.42;color:var(--espresso);
   }
-  .themes{
-    margin-top:5mm;font-family:'Karla',sans-serif;font-size:2.95mm;line-height:1.7;
-    color:#3B312B;
+  /* second block, lower on the bare wall, so the empty middle carries information */
+  .more{position:absolute;left:14mm;top:112mm;width:60mm;z-index:1}
+  .label{
+    font-family:'Cormorant',serif;font-size:3mm;font-weight:600;letter-spacing:.3em;
+    text-transform:uppercase;color:var(--espresso);text-indent:.3em;
   }
+  .more ul{list-style:none;margin-top:2.6mm}
+  .more li{
+    font-family:'Karla',sans-serif;font-size:2.8mm;line-height:1.72;color:#3B312B;
+    padding-left:4.2mm;position:relative;margin-bottom:1.1mm;
+  }
+  .more li::before{content:'·';position:absolute;left:1.1mm;color:var(--umber);font-size:4mm;line-height:1.2}
+  .price{
+    margin-top:4.4mm;padding-top:3.4mm;border-top:.22mm solid rgba(74,62,54,.28);
+    font-family:'Karla',sans-serif;font-size:2.75mm;line-height:1.6;color:#3B312B;
+  }
+  .price b{font-weight:600;color:var(--espresso)}
 
   /* the sand at the foot of the photograph carries the details */
   .foot{
@@ -60,7 +73,17 @@
   <div class="type">
     <p class="words"><span>Zuhören.</span><span>Verstehen.</span><span>Begleiten.</span></p>
     <p class="hook">Manchmal braucht es jemanden, der einfach da ist – und zuhört.</p>
-    <p class="themes">Bei Ängsten, Blockaden, Unsicherheiten oder<br>dem Gefühl, festzustecken.</p>
+  </div>
+
+  <div class="more">
+    <p class="label">Ich begleite Sie</p>
+    <ul>
+      <li>bei persönlichen Herausforderungen</li>
+      <li>bei Ängsten und inneren Blockaden</li>
+      <li>wenn Sie Orientierung suchen</li>
+      <li>wenn Sie jemanden brauchen, der einfach da ist und zuhört</li>
+    </ul>
+    <p class="price"><b>Erstes Orientierungsgespräch CHF 50.–</b><br>einmalig, max. 1 Stunde</p>
   </div>
 
   <div class="foot">
